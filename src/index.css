@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "../style.css";
+
+@theme {
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}

@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blush & Bloom Cleaning | Luxury House Cleaning & Home Wellness Services</title>
+    
+    <!-- Premium Google Fonts: Cormorant Garamond (Serif) & Inter (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind + boutique styles (bundled via Vite) -->
+    <link rel="stylesheet" href="/src/index.css">
+    <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  </head>
+  <body class="no-scrollbar selection:bg-[#E5CFC2] selection:text-[#2E2722]">
+
+    <!-- 0. BOUTIQUE PAGE LOADER INDICATOR -->
+    <div id="page-progress-bar"></div>
+
+    <!-- Background Orbs to set the Wellness Ambiance -->
+    <div class="floating-orb w-[600px] h-[600px] bg-[#E5CFC2] top-[-200px] right-[-100px]"></div>
+    <div class="floating-orb w-[500px] h-[500px] bg-[#F6EEE9] top-[1400px] left-[-200px]" style="animation-delay: -4s;"></div>
+    <div class="floating-orb w-[700px] h-[700px] bg-[#E5CFC2] bottom-[-200px] right-[-100px]" style="animation-delay: -8s;"></div>
+
+    <!-- 1. HEADER SECTION (STICKY GLASSMORPHISM PANEL) -->
+    <header class="site-header sticky top-0 w-full z-50 bg-[#FCFAF8]/90 backdrop-blur-lg border-b border-[#B18763]/10">
+      <div class="site-container max-w-7xl mx-auto h-16 sm:h-20 flex items-center justify-between gap-3">
+        
+        <!-- Luxury Brand Logo -->
+        <a href="#home" class="brand-lockup flex items-center gap-2.5 sm:gap-3 group min-w-0 shrink">
+          <div class="brand-logo-wrap w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#E5CFC2] flex items-center justify-center border border-[#B18763]/25 transition-transform duration-500 group-hover:rotate-12 shadow-inner shrink-0 p-1.5" aria-hidden="true">
+            <svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" focusable="false"><circle cx="40" cy="40" r="38" fill="#F6EEE9" stroke="#B18763" stroke-width="1.25"/><g fill="#B18763" transform="translate(40 38)"><ellipse cx="0" cy="-14" rx="7" ry="14"/><ellipse cx="0" cy="-14" rx="7" ry="14" transform="rotate(72)"/><ellipse cx="0" cy="-14" rx="7" ry="14" transform="rotate(144)"/><ellipse cx="0" cy="-14" rx="7" ry="14" transform="rotate(216)"/><ellipse cx="0" cy="-14" rx="7" ry="14" transform="rotate(288)"/></g><circle cx="40" cy="38" r="5.5" fill="#FCFAF8" stroke="#B18763" stroke-width="0.75"/><text x="40" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="600" fill="#B18763">B&amp;B</text></svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-serif text-base sm:text-xl tracking-wide font-semibold text-[#B18763] uppercase leading-none truncate">Blush & Bloom</span>
+            <span class="hidden sm:inline text-[10px] tracking-[0.25em] text-[#6B5D55] uppercase font-light mt-0.5">Cleaning Co.</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Routes -->
+        <nav class="hidden md:flex items-center gap-10 font-sans text-sm tracking-wide text-[#2E2722]">
+          <a href="#services" class="hover:text-[#B18763] transition-colors font-medium">Services</a>
+          <a href="#calculator" class="hover:text-[#B18763] transition-colors font-medium">Pricing</a>
+          <a href="#about" class="hover:text-[#B18763] transition-colors font-medium">Our Story</a>
+          <a href="#why-us" class="hover:text-[#B18763] transition-colors font-medium">Why Us</a>
+          <a href="#gallery" class="hover:text-[#B18763] transition-colors font-medium">Gallery</a>
+          <a href="#testimonials" class="hover:text-[#B18763] transition-colors font-medium">Reviews</a>
+        </nav>
+
+        <!-- Dynamic CTA & Mobile Toggle Menu -->
+        <div class="flex items-center gap-4">
+          <button class="trigger-booking btn-shimmer interactive-sparkle hidden sm:inline-flex items-center justify-center px-6 py-3 border border-[#B18763] text-xs uppercase tracking-[0.15em] font-semibold text-white bg-[#B18763] hover:bg-[#2E2722] hover:border-[#2E2722] transition-colors rounded-full shadow-lg shadow-[#B18763]/15">
+            Book Cleaning
+          </button>
+          
+          <button id="mobile-menu-toggle" class="md:hidden p-2 text-[#2E2722] focus:outline-none" aria-label="Toggle menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden left-0 w-full bg-[#FCFAF8] border-b border-[#B18763]/15 site-container py-8 shadow-xl max-w-none">
+        <div class="flex flex-col gap-6 font-sans text-base tracking-wide text-[#2E2722]">
+          <a href="#services" class="hover:text-[#B18763] transition-colors border-b border-stone-100 pb-2">Services</a>
+          <a href="#calculator" class="hover:text-[#B18763] transition-colors border-b border-stone-100 pb-2">Pricing</a>
+          <a href="#about" class="hover:text-[#B18763] transition-colors border-b border-stone-100 pb-2">Our Story</a>
+          <a href="#why-us" class="hover:text-[#B18763] transition-colors border-b border-stone-100 pb-2">Why Us</a>
+          <a href="#gallery" class="hover:text-[#B18763] transition-colors border-b border-stone-100 pb-2">Gallery</a>
+          <a href="#testimonials" class="hover:text-[#B18763] transition-colors border-b border-stone-100 pb-2">Reviews</a>
+          <button class="trigger-booking btn-shimmer interactive-sparkle w-full py-4 text-xs uppercase tracking-[0.15em] font-semibold text-white bg-[#B18763] rounded-full mt-4 text-center shadow-md">
+            Instantly Book
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <main id="home" class="hero-section relative flex items-center justify-center overflow-hidden">
+      <div class="hero-float hero-float-1 hidden md:block" aria-hidden="true"></div>
+      <div class="hero-float hero-float-2 hidden md:block" aria-hidden="true"></div>
+      <div class="hero-float hero-float-3 hidden md:block" aria-hidden="true"></div>
+
+      <div class="site-container max-w-7xl mx-auto w-full relative z-10 hero-container">
+
+        <!-- MOBILE ONLY: copy on top · image below -->
+        <div class="hero-mobile-shell md:hidden reveal-on-scroll">
+          <div class="hero-mobile-card">
+            <div class="hero-mobile-split">
+              <div class="hero-mobile-copy">
+                <div class="hero-mobile-eyebrow">
+                  <span class="hero-mobile-eyebrow-dot"></span>
+                  <span>Premium Home Care</span>
+                </div>
+                <h1 class="hero-mobile-title font-serif">
+                  Cleaning That Makes Your <span class="hero-shine italic text-[#B18763]">Home Bloom</span>
+                </h1>
+                <p class="hero-mobile-lead">
+                  <span class="hero-mobile-lead-main">Affordable Cleaning Services For Everyone.</span>
+                  <span class="hero-mobile-lead-sub">Eco-safe, fully insured &amp; five-star service.</span>
+                </p>
+              </div>
+              <div class="hero-mobile-visual">
+                <div class="hero-mobile-glow" aria-hidden="true"></div>
+                <div class="hero-mobile-frame">
+                  <img src="/images/hero-mobile.png" alt="Blush & Bloom professional cleaner with premium supplies" class="hero-mobile-img" width="480" height="640" loading="eager" decoding="async">
+                </div>
+              </div>
+              <div class="hero-mobile-actions">
+                <a href="#calculator" class="btn-glow btn-shimmer hero-mobile-cta">
+                  Get Instant Estimate
+                </a>
+                <a href="tel:+447577475941" class="hero-mobile-phone">
+                  <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                  +44 7577 475941
+                </a>
+              </div>
+            </div>
+            <div class="hero-mobile-trust">
+              <span class="trust-pill"><i data-lucide="star" class="w-3 h-3 text-[#B18763]"></i> 4.9★</span>
+              <span class="trust-pill"><i data-lucide="shield-check" class="w-3 h-3 text-[#B18763]"></i> Insured</span>
+              <span class="trust-pill"><i data-lucide="clock" class="w-3 h-3 text-[#B18763]"></i> Same-week</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLET & DESKTOP -->
+        <div class="hidden md:grid lg:grid-cols-2 gap-8 lg:gap-16 items-center w-full">
+        <div class="flex flex-col gap-5 md:gap-8 reveal-on-scroll lg:order-1">
+          
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#B18763]/20 bg-[#E5CFC2]/30 w-max backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#B18763] animate-pulse"></span>
+            <span class="text-[10px] sm:text-xs font-semibold tracking-[0.2em] text-[#B18763] uppercase">Premium Home Care</span>
+          </div>
+
+          <h1 class="font-serif text-[2rem] sm:text-5xl md:text-6xl xl:text-[4.25rem] font-light text-[#2E2722] leading-[1.1] tracking-tight">
+            <span class="block text-[#6B5D55]/90 text-base sm:text-xl font-sans font-normal tracking-wide mb-2">White-glove cleaning for discerning homes</span>
+            Luxury Cleaning That Makes Your <span class="hero-shine font-serif italic text-[#B18763]">Home Bloom</span>
+          </h1>
+
+          <p class="font-sans text-[#6B5D55] text-[15px] md:text-lg leading-relaxed font-light max-w-lg">
+            Boutique house cleaning with botanical-safe products and spa-level detail — your sanctuary restored, not just tidy.
+          </p>
+
+          <div class="flex flex-col gap-3 pt-1">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+              <a href="#calculator" class="btn-glow btn-shimmer interactive-sparkle px-8 py-4 min-h-[52px] flex items-center justify-center bg-[#B18763] hover:bg-[#2E2722] text-white uppercase text-xs tracking-[0.2em] font-bold rounded-full transition-all shadow-xl shadow-[#B18763]/25 text-center">
+                Get Instant Estimate
+              </a>
+              <button class="trigger-booking btn-shimmer interactive-sparkle px-8 py-4 min-h-[52px] border border-[#B18763]/30 hover:border-[#B18763] text-[#2E2722] hover:bg-[#E5CFC2]/40 bg-white/50 backdrop-blur-sm uppercase text-xs tracking-[0.2em] font-semibold rounded-full transition-all text-center">
+                Book Cleaning
+              </button>
+            </div>
+            <div class="hero-contact-row hidden md:grid grid-cols-2 gap-3 max-w-md">
+              <a href="tel:+447577475941" class="hero-contact-btn min-h-[48px] flex items-center justify-center gap-2 rounded-full border border-[#B18763]/25 bg-white/70 backdrop-blur-sm text-[#2E2722] text-[11px] font-semibold uppercase tracking-wider hover:bg-[#E5CFC2]/50 transition-all">
+                <i data-lucide="phone" class="w-4 h-4 text-[#B18763]"></i>
+                <span>Call</span>
+              </a>
+              <a href="https://wa.me/447577475941?text=Hi%20Blush%20%26%20Bloom%2C%20I%27d%20like%20to%20book%20a%20clean." target="_blank" rel="noopener noreferrer" class="hero-contact-btn min-h-[48px] flex items-center justify-center gap-2 rounded-full bg-[#25D366] text-white text-[11px] font-semibold uppercase tracking-wider hover:bg-[#1fb855] transition-all shadow-md">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 sm:gap-4 pt-1 text-[10px] sm:text-[11px] text-[#6B5D55]">
+            <span class="trust-pill"><i data-lucide="star" class="w-3.5 h-3.5 text-[#B18763]"></i> 4.9★ rated</span>
+            <span class="trust-pill"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#B18763]"></i> Insured</span>
+            <span class="trust-pill"><i data-lucide="clock" class="w-3.5 h-3.5 text-[#B18763]"></i> Same-week slots</span>
+          </div>
+
+          <div class="hidden sm:grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-6 md:pt-8 border-t border-[#B18763]/10">
+            <div class="trust-card flex flex-row sm:flex-col gap-3 sm:gap-2 p-4 sm:p-0 rounded-2xl sm:rounded-none bg-white/40 sm:bg-transparent border border-[#B18763]/10 sm:border-0">
+              <div class="w-11 h-11 rounded-2xl bg-[#F6EEE9] flex items-center justify-center border border-[#B18763]/15 shrink-0 shadow-sm">
+                <i data-lucide="shield-check" class="w-5 h-5 text-[#B18763]"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-[#2E2722] tracking-wider uppercase block">Vetted & Insured</span>
+                <span class="text-[10px] text-[#6B5D55] leading-snug">Background-checked professionals</span>
+              </div>
+            </div>
+            <div class="trust-card flex flex-row sm:flex-col gap-3 sm:gap-2 p-4 sm:p-0 rounded-2xl sm:rounded-none bg-white/40 sm:bg-transparent border border-[#B18763]/10 sm:border-0">
+              <div class="w-11 h-11 rounded-2xl bg-[#F6EEE9] flex items-center justify-center border border-[#B18763]/15 shrink-0 shadow-sm">
+                <i data-lucide="leaf" class="w-5 h-5 text-[#B18763]"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-[#2E2722] tracking-wider uppercase block">Eco-Botanicals</span>
+                <span class="text-[10px] text-[#6B5D55] leading-snug">Child & pet safe formulas</span>
+              </div>
+            </div>
+            <div class="trust-card flex flex-row sm:flex-col gap-3 sm:gap-2 p-4 sm:p-0 rounded-2xl sm:rounded-none bg-white/40 sm:bg-transparent border border-[#B18763]/10 sm:border-0">
+              <div class="w-11 h-11 rounded-2xl bg-[#F6EEE9] flex items-center justify-center border border-[#B18763]/15 shrink-0 shadow-sm">
+                <i data-lucide="sparkles" class="w-5 h-5 text-[#B18763]"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-[#2E2722] tracking-wider uppercase block">5-Star Promise</span>
+                <span class="text-[10px] text-[#6B5D55] leading-snug">100% satisfaction guarantee</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Desktop / tablet hero image (hidden on mobile) -->
+        <div class="relative hidden lg:flex items-center justify-center reveal-on-scroll hero-image-wrap order-1 lg:order-2" style="transition-delay: 200ms;">
+          
+          <div class="relative w-full aspect-[4/3] max-w-[540px] rounded-[32px] overflow-hidden border border-[#B18763]/20 shadow-[0_30px_70px_rgba(177,135,99,0.2)] hero-image-card">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop" alt="Luxury living room after professional cleaning" class="w-full h-full object-cover select-none" referrerPolicy="no-referrer">
+            
+            <div class="absolute bottom-6 left-6 right-6 p-4 rounded-2xl glass-panel border border-white/40 flex items-center justify-between shadow-lg">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-[#E5CFC2] flex items-center justify-center text-[#B18763]">
+                  <i data-lucide="flower-2" class="w-5 h-5 text-[#B18763]"></i>
+                </div>
+                <div>
+                  <h4 class="font-serif text-sm font-semibold text-[#2E2722]">The Botanical Glow</h4>
+                  <p class="text-[10px] text-[#6B5D55]">Custom scent profiles included</p>
+                </div>
+              </div>
+              <a href="#calculator" class="text-[10px] uppercase tracking-widest font-bold text-[#B18763] hover:text-[#2E2722] transition-colors border-b border-[#B18763] pb-0.5">Estimate →</a>
+            </div>
+          </div>
+
+          <div class="absolute top-[-16px] left-[-12px] w-20 h-20 rounded-[24px] bg-[#E5CFC2]/80 border border-white/70 shadow-lg -rotate-12 hero-float-badge hidden sm:block" aria-hidden="true"></div>
+          <div class="absolute bottom-[-12px] right-[-8px] max-w-[150px] p-3 rounded-2xl glass-panel border border-white/60 flex items-center gap-2 shadow-xl rotate-2 hidden sm:flex">
+            <div class="w-7 h-7 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-700 border border-emerald-100">
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10px] font-semibold text-[#2E2722] tracking-wide leading-tight">Pet-safe certified</span>
+          </div>
+          <div class="absolute top-[12%] right-[-24px] glass-panel px-4 py-3 rounded-2xl border border-[#B18763]/15 shadow-lg hidden md:flex flex-col items-center text-center">
+            <span class="font-serif text-2xl text-[#B18763] font-medium leading-none">8+</span>
+            <span class="text-[9px] uppercase tracking-widest text-[#6B5D55] mt-1">Years of care</span>
+          </div>
+
+        </div>
+
+        </div><!-- /tablet & desktop grid -->
+
+      </div>
+
+      <!-- Smooth scroll indicator -->
+      <a href="#services" class="scroll-indicator hidden md:flex" aria-label="Scroll to services">
+        <span class="scroll-indicator-text">Explore</span>
+        <span class="scroll-indicator-line"></span>
+      </a>
+    </main>
+
+    <!-- 3. SERVICES SECTION (BENTO GRID PATTERNS) -->
+    <section id="services" class="py-24 bg-[#F6EEE9]/40 relative">
+      <div class="site-container max-w-7xl mx-auto relative z-10">
+        
+        <!-- Header Title container -->
+        <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-16 reveal-on-scroll">
+          <span class="text-xs font-semibold tracking-[0.25em] text-[#B18763] uppercase mb-3">Our Core Offerings</span>
+          <h2 class="font-serif text-4xl md:text-5xl font-light text-[#2E2722] tracking-tight leading-tight">
+            Curated Cleaning Experiences
+          </h2>
+          <div class="w-16 h-[1px] bg-[#B18763] my-6"></div>
+          <p class="font-sans text-sm text-[#6B5D55] leading-relaxed">
+            Seven specialist services for homes, rentals, and workplaces — delivered with boutique care and eco-friendly products.
+          </p>
+        </div>
+
+        <!-- BENTO GRID — 7 SERVICES -->
+        <div class="services-bento grid grid-cols-1 md:grid-cols-6 gap-6 md:gap-8">
+          
+          <!-- Featured: Deep Cleans -->
+          <div class="md:col-span-4 md:row-span-2 bento-card bento-glow glass-panel rounded-[28px] p-6 md:p-8 border border-[#B18763]/10 flex flex-col justify-between relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-[300px] h-[300px] bg-amber-50 rounded-full blur-3xl opacity-30 group-hover:opacity-40 transition-opacity"></div>
+            <div class="relative z-10 flex flex-col gap-5">
+              <div class="w-12 h-12 rounded-2xl bg-[#E5CFC2] flex items-center justify-center border border-[#B18763]/20 shadow-md">
+                <i data-lucide="sparkles" class="w-6 h-6 text-[#B18763]"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#B18763]">Signature Service</span>
+                <h3 class="font-serif text-2xl md:text-3xl font-normal text-[#2E2722] mt-1 mb-3">🫧 Deep Cleans</h3>
+                <p class="text-sm text-[#6B5D55] leading-relaxed max-w-lg font-light">
+                  Top-to-bottom restoration for homes that need more than a refresh — skirting boards, fixtures, inside cupboards, and every corner brought back to a pristine standard.
+                </p>
+              </div>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-[#2E2722] max-w-md">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#B18763]"></i> Detailed room-by-room care</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#B18763]"></i> Eco-friendly products</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#B18763]"></i> Kitchen &amp; bath focus</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#B18763]"></i> Finishing touches included</li>
+              </ul>
+            </div>
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-6 pt-6 border-t border-[#B18763]/10">
+              <span class="font-serif text-lg font-semibold text-[#2E2722]">From <span class="text-2xl text-[#B18763]">£220</span></span>
+              <button data-service="deep-clean" class="trigger-booking btn-shimmer interactive-sparkle px-6 py-3 min-h-[44px] bg-[#B18763] hover:bg-[#2E2722] text-white text-xs uppercase tracking-widest font-bold rounded-full shadow-lg shrink-0">Book Deep Clean</button>
+            </div>
+          </div>
+
+          <!-- Regular House Cleans -->
+          <div class="md:col-span-2 bento-card bento-glow glass-panel rounded-[28px] p-6 md:p-8 border border-[#B18763]/10 flex flex-col justify-between group">
+            <div class="flex flex-col gap-4">
+              <div class="bento-icon-wrap w-11 h-11 rounded-2xl bg-[#F6EEE9] flex items-center justify-center border border-[#B18763]/15 text-[#B18763] shadow-sm">
+                <i data-lucide="calendar-heart" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl font-normal text-[#2E2722] mb-2">🫧 Regular House Cleans</h3>
+                <p class="text-xs text-[#6B5D55] leading-relaxed font-light">Weekly or fortnightly upkeep — dusting, vacuuming, surfaces, bathrooms, and beds made to keep your home consistently fresh.</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-6 pt-4 border-t border-[#B18763]/5">
+              <span class="text-xs font-semibold uppercase text-[#B18763] tracking-widest">From £115</span>
+              <button data-service="regular-house" class="trigger-booking text-xs font-bold text-[#B18763] hover:text-[#2E2722] transition-colors" aria-label="Book Regular House Cleans"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+          </div>
+
+          <!-- End of Tenancy Cleans -->
+          <div class="md:col-span-2 bento-card bento-glow glass-panel rounded-[28px] p-6 md:p-8 border border-[#B18763]/10 flex flex-col justify-between group">
+            <div class="flex flex-col gap-4">
+              <div class="bento-icon-wrap w-11 h-11 rounded-2xl bg-[#F6EEE9] flex items-center justify-center border border-[#B18763]/15 text-[#B18763] shadow-sm">
+                <i data-lucide="key" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl font-normal text-[#2E2722] mb-2">🫧 End of Tenancy Cleans</h3>
+                <p class="text-xs text-[#6B5D55] leading-relaxed font-light">Landlord-ready deep clean — ovens, fridges, cupboards, and every room prepared for inventory check-out.</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-6 pt-4 border-t border-[#B18763]/5">
+              <span class="text-xs font-semibold uppercase text-[#B18763] tracking-widest">Get estimate</span>
+              <button data-service="end-of-tenancy" class="trigger-booking text-xs font-bold text-[#B18763] hover:text-[#2E2722] transition-colors" aria-label="Book End of Tenancy Cleans"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+          </div>
+
+          <!-- Airbnb & Holiday Let -->
+          <div class="md:col-span-2 bento-card bento-glow glass-panel rounded-[28px] p-6 md:p-8 border border-[#B18763]/10 flex flex-col justify-between group">
+            <div class="flex flex-col gap-4">
+              <div class="bento-icon-wrap w-11 h-11 rounded-2xl bg-[#F6EEE9] flex items-center justify-center border border-[#B18763]/15 text-[#B18763] shadow-sm">
+                <i data-lucide="bed-double" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl font-normal text-[#2E2722] mb-2">🫧 Airbnb &amp; Holiday Let Cleaning</h3>
+                <p class="text-xs text-[#6B5D55] leading-relaxed font-light">Fast turnarounds between guests — hotel-style presentation, fresh linens support, and five-star ready finishes.</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-6 pt-4 border-t border-[#B18763]/5">
+              <span class="text-xs font-semibold uppercase text-[#B18763] tracking-widest">From £130</span>
+              <button data-service="airbnb-holiday" class="trigger-booking text-xs font-bold text-[#B18763] hover:text-[#2E2722] transition-colors" aria-label="Book Airbnb and Holiday Let Cleaning"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+          </div>
+
+          <!-- Office Cleans -->
+          <div class="md:col-span-2 bento-card bento-glow glass-panel rounded-[28px] p-6 md:p-8 border border-[#B18763]/10 flex flex-col justify-between group">
+            <div class="flex flex-col gap-4">
+              <div class="bento-icon-wrap w-11 h-11 rounded-2xl bg-[#F6EEE9] flex items-center justify-center border border-[#B18763]/15 text-[#B18763] shadow-sm">
+                <i data-lucide="building-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl font-normal text-[#2E2722] mb-2">🫧 Office Cleans</h3>
+                <p class="text-xs text-[#6B5D55] leading-relaxed font-light">Desks, meeting rooms, kitchens, and washrooms — discreet, professional cleaning for productive workspaces.</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-6 pt-4 border-t border-[#B18763]/5">
+              <span class="text-xs font-semibold uppercase text-[#B18763] tracking-widest">Custom quote</span>
+              <button data-service="office-clean" class="trigger-booking text-xs font-bold text-[#B18763] hover:text-[#2E2722] transition-colors" aria-label="Book Office Cleans"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+          </div>
+
+          <!-- Kitchen & Bathroom Cleans -->
+          <div class="md:col-span-3 bento-card bento-glow glass-panel rounded-[28px] p-6 md:p-8 border border-[#B18763]/10 flex flex-col justify-between group relative overflow-hidden">
+            <div class="absolute top-[-30px] right-[-30px] w-36 h-36 rounded-full bg-[#E5CFC2]/50 blur-2xl z-0"></div>
+            <div class="relative z-10 flex flex-col gap-4">
+              <div class="bento-icon-wrap w-11 h-11 rounded-2xl bg-[#F6EEE9] flex items-center justify-center border border-[#B18763]/15 text-[#B18763] shadow-sm">
+                <i data-lucide="bath" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl font-normal text-[#2E2722] mb-2">🫧 Kitchen &amp; Bathroom Cleans</h3>
+                <p class="text-xs text-[#6B5D55] leading-relaxed font-light">Targeted degreasing, limescale removal, appliance wipe-downs, and sanitised fixtures — ideal between full house cleans.</p>
+              </div>
+            </div>
+            <div class="relative z-10 flex items-center justify-between gap-2 mt-6 pt-4 border-t border-[#B18763]/5">
+              <span class="text-xs font-semibold uppercase text-[#B18763] tracking-widest">From £95</span>
+              <button data-service="kitchen-bathroom" class="trigger-booking text-xs font-bold text-[#B18763] hover:text-[#2E2722] transition-colors" aria-label="Book Kitchen and Bathroom Cleans"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+          </div>
+
+          <!-- General Tidying & Freshen Ups -->
+          <div class="md:col-span-3 bento-card bento-glow glass-panel rounded-[28px] p-6 md:p-8 border border-[#B18763]/10 flex flex-col justify-between group relative overflow-hidden">
+            <div class="absolute top-[-20px] left-[-20px] w-32 h-32 rounded-full bg-amber-50/60 blur-2xl z-0"></div>
+            <div class="relative z-10 flex flex-col gap-4">
+              <div class="bento-icon-wrap w-11 h-11 rounded-2xl bg-[#F6EEE9] flex items-center justify-center border border-[#B18763]/15 text-[#B18763] shadow-sm">
+                <i data-lucide="wind" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl font-normal text-[#2E2722] mb-2">🫧 General Tidying &amp; Freshen Ups</h3>
+                <p class="text-xs text-[#6B5D55] leading-relaxed font-light">Quick reset when life gets busy — declutter surfaces, reset living spaces, and leave your home feeling light and welcoming.</p>
+              </div>
+            </div>
+            <div class="relative z-10 flex items-center justify-between gap-2 mt-6 pt-4 border-t border-[#B18763]/5">
+              <span class="text-xs font-semibold uppercase text-[#B18763] tracking-widest">From £75</span>
+              <button data-service="general-tidying" class="trigger-booking text-xs font-bold text-[#B18763] hover:text-[#2E2722] transition-colors" aria-label="Book General Tidying and Freshen Ups"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3B. INSTANT PRICE ESTIMATE CALCULATOR -->
+    <section id="calculator" class="py-20 md:py-28 relative overflow-hidden">
+      <div class="calc-orb calc-orb-1" aria-hidden="true"></div>
+      <div class="calc-orb calc-orb-2" aria-hidden="true"></div>
+
+      <div class="site-container max-w-7xl mx-auto relative z-10">
+        <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-12 md:mb-16 reveal-on-scroll">
+          <span class="text-xs font-semibold tracking-[0.25em] text-[#B18763] uppercase mb-3">Transparent Luxury Pricing</span>
+          <h2 class="font-serif text-4xl md:text-5xl font-light text-[#2E2722] tracking-tight leading-tight">
+            Instant Price Estimate
+          </h2>
+          <div class="w-16 h-px bg-[#B18763] my-6"></div>
+          <p class="font-sans text-sm md:text-base text-[#6B5D55] leading-relaxed font-light">
+            Configure your home in seconds. Your estimate updates live — no email required.
+          </p>
+        </div>
+
+        <div class="calculator-layout reveal-on-scroll">
+          <!-- Calculator inputs -->
+          <div class="calculator-form glass-panel rounded-[28px] border border-[#B18763]/15 p-6 md:p-8 shadow-[0_24px_60px_rgba(177,135,99,0.12)]">
+            
+            <fieldset class="calc-field calc-fieldset">
+              <legend class="calc-label">Home Size</legend>
+              <div class="calc-option-grid" role="radiogroup" aria-label="Home size">
+                <button type="button" class="calc-option active" data-calc="homeSize" data-value="small" aria-pressed="true">Small Apartment</button>
+                <button type="button" class="calc-option" data-calc="homeSize" data-value="medium" aria-pressed="false">Medium Home</button>
+                <button type="button" class="calc-option" data-calc="homeSize" data-value="large" aria-pressed="false">Large Home</button>
+              </div>
+            </fieldset>
+
+            <div class="calc-field">
+              <label class="calc-label" for="calc-service-type">Service Type</label>
+              <select id="calc-service-type" class="calc-select">
+                <option value="regular">Regular House Cleans</option>
+                <option value="deep">Deep Cleans</option>
+                <option value="end-of-tenancy">End of Tenancy Cleans</option>
+                <option value="airbnb-holiday">Airbnb &amp; Holiday Let Cleaning</option>
+                <option value="office">Office Cleans</option>
+                <option value="kitchen-bathroom">Kitchen &amp; Bathroom Cleans</option>
+                <option value="general-tidying">General Tidying &amp; Freshen Ups</option>
+              </select>
+            </div>
+
+            <div class="calc-field">
+              <span class="calc-label">Add-ons</span>
+              <div class="calc-addon-grid">
+                <label class="calc-addon">
+                  <input type="checkbox" class="calc-addon-input" data-addon="fridge" value="28">
+                  <span class="calc-addon-box"></span>
+                  <span class="calc-addon-text"><i data-lucide="refrigerator" class="w-4 h-4"></i> Inside Fridge <em>+£28</em></span>
+                </label>
+                <label class="calc-addon">
+                  <input type="checkbox" class="calc-addon-input" data-addon="oven" value="32">
+                  <span class="calc-addon-box"></span>
+                  <span class="calc-addon-text"><i data-lucide="flame" class="w-4 h-4"></i> Inside Oven <em>+£32</em></span>
+                </label>
+                <label class="calc-addon">
+                  <input type="checkbox" class="calc-addon-input" data-addon="pet" value="35">
+                  <span class="calc-addon-box"></span>
+                  <span class="calc-addon-text"><i data-lucide="paw-print" class="w-4 h-4"></i> Pet Hair Removal <em>+£35</em></span>
+                </label>
+                <label class="calc-addon">
+                  <input type="checkbox" class="calc-addon-input" data-addon="eco" value="20">
+                  <span class="calc-addon-box"></span>
+                  <span class="calc-addon-text"><i data-lucide="leaf" class="w-4 h-4"></i> Eco-Friendly Products <em>+£20</em></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <label class="calc-label" for="calc-frequency">Frequency</label>
+              <div class="calc-frequency-track">
+                <input type="range" id="calc-frequency" class="calc-range" min="0" max="3" step="1" value="0" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+                <div class="calc-frequency-labels">
+                  <span data-freq-label="0" class="active">One-Time</span>
+                  <span data-freq-label="1">Weekly</span>
+                  <span data-freq-label="2">Bi-Weekly</span>
+                  <span data-freq-label="3">Monthly</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Pricing result card -->
+          <div class="calculator-result">
+            <div class="pricing-card glass-panel rounded-[28px] border border-[#B18763]/20 p-8 md:p-10 text-center relative overflow-hidden">
+              <div class="pricing-card-glow" aria-hidden="true"></div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-[#B18763]">Estimated Total</span>
+              <p class="pricing-disclaimer text-[11px] text-[#6B5D55] mt-2 mb-6 font-light">Final price confirmed after a brief home walkthrough</p>
+              
+              <div class="pricing-total-wrap">
+                <span class="pricing-currency">£</span>
+                <span id="calc-total-display" class="pricing-total" data-value="99">99</span>
+              </div>
+
+              <ul id="calc-breakdown" class="calc-breakdown text-left mt-8 mb-8 space-y-2"></ul>
+
+              <button type="button" id="calc-book-btn" class="btn-glow btn-shimmer interactive-sparkle w-full py-4 min-h-[52px] bg-[#B18763] hover:bg-[#2E2722] text-white uppercase text-xs tracking-[0.2em] font-bold rounded-full transition-all shadow-xl shadow-[#B18763]/25">
+                Book This Service
+              </button>
+              <p class="text-[10px] text-[#6B5D55] mt-4 font-light">Recurring plans include preferred scheduling &amp; member rates</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT US SECTION (STORY & ANIMATING COUNTERS) -->
+    <section id="about" class="py-24 bg-white relative">
+      <div class="site-container max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        
+        <!-- Left Side: Custom Collage -->
+        <div class="lg:col-span-5 relative reveal-on-scroll">
+          
+          <!-- Large image element with thin frame -->
+          <div class="relative w-full aspect-[4/5] max-w-[420px] mx-auto rounded-[32px] overflow-hidden border border-[#B18763]/15 shadow-xl">
+            <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=800&auto=format&fit=crop" alt="Premium home detailing details" class="w-full h-full object-cover" referrerPolicy="no-referrer">
+          </div>
+
+          <!-- Small circular floating emblem -->
+          <div class="absolute bottom-[-24px] left-[-16px] xl:left-[-32px] w-32 h-32 rounded-full border border-[#B18763]/30 bg-[#E5CFC2] p-1 shadow-2xl overflow-hidden hidden sm:block rotate-[-10deg]">
+            <svg class="brand-logo-svg w-full h-full p-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-label="Blush and Bloom seal"><circle cx="40" cy="40" r="38" fill="#F6EEE9" stroke="#B18763" stroke-width="1.25"/><g fill="#B18763" transform="translate(40 38)"><ellipse cx="0" cy="-14" rx="7" ry="14"/><ellipse cx="0" cy="-14" rx="7" ry="14" transform="rotate(72)"/><ellipse cx="0" cy="-14" rx="7" ry="14" transform="rotate(144)"/><ellipse cx="0" cy="-14" rx="7" ry="14" transform="rotate(216)"/><ellipse cx="0" cy="-14" rx="7" ry="14" transform="rotate(288)"/></g><circle cx="40" cy="38" r="5.5" fill="#FCFAF8" stroke="#B18763" stroke-width="0.75"/><text x="40" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="600" fill="#B18763">B&amp;B</text></svg>
+          </div>
+
+          <!-- Decorative gold wire outline back-panel -->
+          <div class="absolute top-[-20px] right-[-20px] w-full h-full border border-[#B18763]/20 rounded-[32px] pointer-events-none -z-10 translate-x-4 translate-y-4"></div>
+        </div>
+
+        <!-- Right Side: Story & Counters -->
+        <div class="lg:col-span-7 flex flex-col gap-8 reveal-on-scroll" style="transition-delay: 150ms;">
+          
+          <span class="text-xs font-semibold tracking-[0.25em] text-[#B18763] uppercase">The Art Of Wellness Clean</span>
+          <h2 class="font-serif text-4xl md:text-5xl font-light text-[#2E2722] tracking-tight leading-tight">
+            Nurturing Healthy Sanctuaries Since 2018
+          </h2>
+          
+          <div class="w-16 h-[1px] bg-[#B18763] my-2"></div>
+
+          <div class="flex flex-col gap-4 text-sm text-[#6B5D55] leading-relaxed font-light">
+            <p>
+              At <strong class="text-[#2E2722] font-semibold">Blush & Bloom</strong>, we believe that an immaculate environment is the pillar of mental clarity and physical vitality. We do not simply scrub and polish; we elevate the biological atmosphere of your living spaces.
+            </p>
+            <p>
+              Founded by hospitality and aesthetic architectural professionals, our processes marry five-star luxury detail checklists with certified eco-botanicals. When your home is completed by our vetted, uniform artisans, the lingering essence is not strict chemicals, but soft blooming therapeutic lavender, rose, and rosemary.
+            </p>
+          </div>
+
+          <!-- ANIMATING COUNTERS SUBSECTION -->
+          <div id="about-statistics" class="grid grid-cols-3 gap-4 pt-8 border-t border-[#B18763]/10 max-w-lg mt-4">
+            <div class="flex flex-col gap-1.5 text-center sm:text-left">
+              <span class="stat-number font-serif text-3xl md:text-4xl text-[#B18763] font-medium tracking-tight" data-target="1240" data-suffix="+">0</span>
+              <span class="text-[10px] sm:text-xs font-semibold tracking-wider text-[#2E2722] uppercase">Happy Clients</span>
+              <span class="text-[9px] text-[#6B5D55]">Unwavering monthly retention</span>
+            </div>
+            
+            <div class="flex flex-col gap-1.5 text-center sm:text-left">
+              <span class="stat-number font-serif text-3xl md:text-4xl text-[#B18763] font-medium tracking-tight" data-target="3150" data-suffix="+">0</span>
+              <span class="text-[10px] sm:text-xs font-semibold tracking-wider text-[#2E2722] uppercase">Homes Cleaned</span>
+              <span class="text-[9px] text-[#6B5D55]">Meticulous transformations</span>
+            </div>
+            
+            <div class="flex flex-col gap-1.5 text-center sm:text-left">
+              <span class="stat-number font-serif text-3xl md:text-4xl text-[#B18763] font-medium tracking-tight" data-target="8" data-prefix="Yr " data-suffix="+">0</span>
+              <span class="text-[10px] sm:text-xs font-semibold tracking-wider text-[#2E2722] uppercase">Experience</span>
+              <span class="text-[9px] text-[#6B5D55]">Expert premium craft care</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. WHY CHOOSE US SECTION (WELLNESS FEATURES) -->
+    <section id="why-us" class="py-24 bg-[#FCFAF8] relative">
+      <div class="site-container max-w-7xl mx-auto relative z-10">
+        
+        <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-16 reveal-on-scroll">
+          <span class="text-xs font-semibold tracking-[0.25em] text-[#B18763] uppercase mb-3">Superior Standards</span>
+          <h2 class="font-serif text-4xl md:text-5xl font-light text-[#2E2722] tracking-tight leading-tight">
+            The Blush & Bloom Signature Difference
+          </h2>
+          <div class="w-16 h-[1px] bg-[#B18763] my-6"></div>
+        </div>
+
+        <!-- 4 Column features list -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          
+          <!-- Card 1 -->
+          <div class="glass-panel border-premium rounded-2xl p-6 flex flex-col gap-5 hover:-translate-y-1.5 transition-all duration-300">
+            <div class="w-10 h-10 rounded-full bg-[#E5CFC2] flex items-center justify-center text-[#B18763]">
+              <i data-lucide="sparkle" class="w-5 h-5 text-amber-800"></i>
+            </div>
+            <h3 class="font-serif text-lg font-medium text-[#2E2722]">White-Glove Detailers</h3>
+            <p class="text-xs text-[#6B5D55] leading-relaxed font-light">
+              All staff undergo intensive training in stone micro-abrasion, luxury fabric sanitization, and architectural-level arrangement dust-ups.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="glass-panel border-premium rounded-2xl p-6 flex flex-col gap-5 hover:-translate-y-1.5 transition-all duration-300">
+            <div class="w-10 h-10 rounded-full bg-[#E5CFC2] flex items-center justify-center text-[#B18763]">
+              <i data-lucide="flower" class="w-5 h-5 text-amber-800"></i>
+            </div>
+            <h3 class="font-serif text-lg font-medium text-[#2E2722]">Aromatic Botanical Scenting</h3>
+            <p class="text-xs text-[#6B5D55] leading-relaxed font-light">
+              Ditch toxic ammonia smells. Our aromatherapy menu lets you specify lavender-calm, lemongrass-invigorate, or scent-free allergen block.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="glass-panel border-premium rounded-2xl p-6 flex flex-col gap-5 hover:-translate-y-1.5 transition-all duration-300">
+            <div class="w-10 h-10 rounded-full bg-[#E5CFC2] flex items-center justify-center text-[#B18763]">
+              <i data-lucide="alarm-clock" class="w-5 h-5 text-amber-800"></i>
+            </div>
+            <h3 class="font-serif text-lg font-medium text-[#2E2722]">Predictable Timings</h3>
+            <p class="text-xs text-[#6B5D55] leading-relaxed font-light">
+              Our scheduling technology guarantees on-time dispatch and accurate 15-minute arrive alerts. Your luxury time is absolutely respected.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="glass-panel border-premium rounded-2xl p-6 flex flex-col gap-5 hover:-translate-y-1.5 transition-all duration-300">
+            <div class="w-10 h-10 rounded-full bg-[#E5CFC2] flex items-center justify-center text-[#B18763]">
+              <i data-lucide="verified" class="w-5 h-5 text-amber-800"></i>
+            </div>
+            <h3 class="font-serif text-lg font-medium text-[#2E2722]">Pure Comfort Promise</h3>
+            <p class="text-xs text-[#6B5D55] leading-relaxed font-light">
+              Not 100% satisfied? Alert our regional counselor within 24 hours, and our team will immediately return to touch up the sections, no questions asked.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. BEFORE & AFTER GALLERY SYSTEM (INTERACTIVE COMPARISON) -->
+    <section id="gallery" class="py-24 bg-[#F6EEE9]/50 relative">
+      <div class="site-container max-w-7xl mx-auto relative z-10">
+        
+        <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-16 reveal-on-scroll">
+          <span class="text-xs font-semibold tracking-[0.25em] text-[#B18763] uppercase mb-3">The Transformation</span>
+          <h2 class="font-serif text-4xl md:text-5xl font-light text-[#2E2722] tracking-tight leading-tight">
+            Impeccable Before & After Results
+          </h2>
+          <div class="w-16 h-[1px] bg-[#B18763] my-6"></div>
+          <p class="font-sans text-sm text-[#6B5D55]">
+            Slide the handle of our elite responsive comparison deck below to reveal the actual immaculate surfaces achieved in modern luxury rooms.
+          </p>
+        </div>
+
+        <!-- 2 Column gallery structure -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16">
+          
+          <!-- Column 1: LARGE INTERACTIVE SLIDER (Lg: col-span-7) -->
+          <div class="lg:col-span-7 reveal-on-scroll">
+            <div class="ba-comparison-slider">
+              <!-- Slider elements -->
+              <div class="ba-image-container">
+                
+                <!-- Before image (underneath base width) -->
+                <div class="ba-image ba-before-image">
+                  <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop" alt="Spacious Bathroom" class="w-full h-full object-cover filter brightness-[0.7] contrast-[0.95]" referrerPolicy="no-referrer">
+                  <span class="ba-badge ba-badge-before">Before Maintenance</span>
+                </div>
+
+                <!-- After image (clipped in dynamic container width) -->
+                <div class="ba-after-image-container">
+                  <div class="ba-image ba-after-image">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop" alt="Sanitized Bath" class="w-full h-full object-cover" referrerPolicy="no-referrer">
+                    <!-- Overlay element to emphasize shiny "after" state -->
+                    <div class="absolute inset-0 bg-blue-300/5 mix-blend-color-dodge pointer-events-none"></div>
+                    <span class="ba-badge ba-badge-after">After Blooming Bloom Polish</span>
+                  </div>
+                </div>
+
+                <!-- Hand controller bar -->
+                <div class="ba-slider-handle">
+                  <div class="ba-slider-button">
+                    <i data-lucide="chevrons-left-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            
+            <p class="text-[11px] text-[#6B5D55] font-light italic mt-4 text-center">
+              *Interactive comparison. Hover/Click and drag the brass slide ring to reveal detail lines.
+            </p>
+          </div>
+
+          <!-- Column 2: Elegant micro-grid results (Lg: col-span-5) -->
+          <div class="lg:col-span-5 flex flex-col gap-6 reveal-on-scroll" style="transition-delay: 150ms;">
+            
+            <div class="p-6 rounded-2xl glass-panel border border-[#B18763]/10 hover:border-[#B18763]/30 transition-all flex gap-4">
+              <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-stone-100">
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=150&auto=format&fit=crop" alt="Deep clean details" class="w-full h-full object-cover" referrerPolicy="no-referrer">
+              </div>
+              <div class="flex flex-col justify-center">
+                <h4 class="font-serif text-base font-semibold text-[#2E2722]">100-Point Sanctuary Spec</h4>
+                <p class="text-xs text-[#6B5D55] font-light leading-relaxed mt-1">
+                  We sweep micro-dust layers off chandelier crystals, degrease ranges, and natural-wax luxury wood moldings.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl glass-panel border border-[#B18763]/10 hover:border-[#B18763]/30 transition-all flex gap-4">
+              <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-stone-100">
+                <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=150&auto=format&fit=crop" alt="Cabinet details" class="w-full h-full object-cover" referrerPolicy="no-referrer">
+              </div>
+              <div class="flex flex-col justify-center">
+                <h4 class="font-serif text-base font-semibold text-[#2E2722]">Micro-Polished Stone Elements</h4>
+                <p class="text-xs text-[#6B5D55] font-light leading-relaxed mt-1">
+                  We use special pH-neutral botanical sanitizers to seal countertops without etching delicate marble/quartz.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-3xl bg-[#B18763]/10 border border-[#B18763]/25 p-8 flex flex-col gap-4 text-center sm:text-left">
+              <h4 class="font-serif text-xl font-medium text-[#2E2722]">Want to see a real glow-up in your home?</h4>
+              <p class="text-xs text-[#6B5D55] font-light">
+                Calculate an online rate inside 60 seconds with our high-end booking calculator.
+              </p>
+              <a href="#calculator" class="btn-glow btn-shimmer interactive-sparkle w-full sm:w-max py-3 px-6 inline-flex items-center justify-center bg-[#B18763] text-white text-[10px] tracking-widest font-extrabold uppercase rounded-full shadow-md min-h-[44px]">
+                Try Instant Calculator
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Masonry / Bento image grid -->
+        <div class="gallery-bento reveal-on-scroll">
+          <article class="gallery-item gallery-item--tall">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=600&auto=format&fit=crop" alt="Bathroom transformation after cleaning" loading="lazy" referrerPolicy="no-referrer">
+            <div class="gallery-overlay"><span>Kitchen &amp; Bathroom</span><p>Sanitised fixtures &amp; gleaming surfaces</p></div>
+          </article>
+          <article class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1560448204-e02f07c08d77?q=80&w=600&auto=format&fit=crop" alt="Bright living room after cleaning" loading="lazy" referrerPolicy="no-referrer">
+            <div class="gallery-overlay"><span>Regular House Clean</span><p>Fresh, tidy living spaces</p></div>
+          </article>
+          <article class="gallery-item gallery-item--wide">
+            <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=900&auto=format&fit=crop" alt="Kitchen deep clean results" loading="lazy" referrerPolicy="no-referrer">
+            <div class="gallery-overlay"><span>Deep Clean</span><p>Every corner restored</p></div>
+          </article>
+          <article class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc83e?q=80&w=600&auto=format&fit=crop" alt="Holiday let bedroom refreshed" loading="lazy" referrerPolicy="no-referrer">
+            <div class="gallery-overlay"><span>Airbnb &amp; Holiday Let</span><p>Guest-ready presentation</p></div>
+          </article>
+          <article class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=600&auto=format&fit=crop" alt="Modern home interior gleaming" loading="lazy" referrerPolicy="no-referrer">
+            <div class="gallery-overlay"><span>End of Tenancy</span><p>Inventory-ready finish</p></div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. CUSTOMER TESTIMONIALS (JQUERY FADE CAROUSEL) -->
+    <section id="testimonials" class="py-24 bg-white relative">
+      <div class="site-container max-w-5xl mx-auto relative z-10">
+        
+        <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-16 reveal-on-scroll">
+          <span class="text-xs font-semibold tracking-[0.25em] text-[#B18763] uppercase mb-3">Kind Words</span>
+          <h2 class="font-serif text-4xl md:text-5xl font-light text-[#2E2722] tracking-tight leading-tight">
+            Aesthetic Endorsements
+          </h2>
+          <div class="w-16 h-[1px] bg-[#B18763] my-6"></div>
+        </div>
+
+        <!-- Carousel Frame -->
+        <div class="testimonial-container testimonial-luxury relative py-10 px-6 sm:px-14 rounded-[28px] border border-[#B18763]/12 shadow-[0_20px_50px_rgba(177,135,99,0.1)] reveal-on-scroll">
+          
+          <div class="testimonial-track testimonial-fade-track">
+            
+            <div class="testimonial-slide testimonial-slide-active flex flex-col items-center text-center gap-6">
+              
+              <!-- 5 Star display -->
+              <div class="flex items-center gap-1">
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+              </div>
+
+              <!-- Quote Review text -->
+              <p class="font-serif text-xl sm:text-2xl md:text-3xl font-light italic text-[#2E2722] leading-relaxed max-w-3xl px-4">
+                "Blush & Bloom has entirely raised my expectations. Their professional cleaner didn't just clean, they formatted our pillows and towels like a luxury resort and left a soft aromatherapy scent of peony bloom that cured my desk anxiety."
+              </p>
+
+              <!-- Customer Detail -->
+              <div class="flex items-center gap-4 mt-4">
+                <div class="w-12 h-12 rounded-full border border-[#B18763]/20 overflow-hidden bg-stone-100 shadow-sm">
+                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=120&auto=format&fit=crop" alt="Victoria K." class="w-full h-full object-cover" referrerPolicy="no-referrer">
+                </div>
+                <div class="text-left">
+                  <h4 class="font-serif text-[#2E2722] font-semibold text-sm">Victoria K.</h4>
+                  <p class="text-[10px] tracking-wider text-[#6B5D55] uppercase font-semibold">Luxury Penthouse Owner, Downtown</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="testimonial-slide flex flex-col items-center text-center gap-6">
+              
+              <div class="flex items-center gap-1">
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+              </div>
+
+              <p class="font-serif text-xl sm:text-2xl md:text-3xl font-light italic text-[#2E2722] leading-relaxed max-w-3xl px-4">
+                "Finding cleaning services that handle my raw carrara marble kitchen island safely of etch marks was impossible until Blush & Bloom. Their team certified stone safety and left the finishes looking absolutely mirror-like."
+              </p>
+
+              <div class="flex items-center gap-4 mt-4">
+                <div class="w-12 h-12 rounded-full border border-[#B18763]/20 overflow-hidden bg-stone-100 shadow-sm">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=120&auto=format&fit=crop" alt="Charles D" class="w-full h-full object-cover" referrerPolicy="no-referrer">
+                </div>
+                <div class="text-left">
+                  <h4 class="font-serif text-[#2E2722] font-semibold text-sm">Charles D.</h4>
+                  <p class="text-[10px] tracking-wider text-[#6B5D55] uppercase font-semibold">Aesthetic Architect, Beverly Hills</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="testimonial-slide flex flex-col items-center text-center gap-6">
+              
+              <div class="flex items-center gap-1">
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+                <i data-lucide="star" class="w-5 h-5 rating-star"></i>
+              </div>
+
+              <p class="font-serif text-xl sm:text-2xl md:text-3xl font-light italic text-[#2E2722] leading-relaxed max-w-3xl px-4">
+                "Our previous housekeeper used harsh formulas that upset our corgi's breathing. The botanical formulas Blush & Bloom employs are safe, enzyme-vetted, and make the whole atmosphere feel restored. Blissful service."
+              </p>
+
+              <div class="flex items-center gap-4 mt-4">
+                <div class="w-12 h-12 rounded-full border border-[#B18763]/20 overflow-hidden bg-stone-100 shadow-sm">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=120&auto=format&fit=crop" alt="Elena V." class="w-full h-full object-cover" referrerPolicy="no-referrer">
+                </div>
+                <div class="text-left">
+                  <h4 class="font-serif text-[#2E2722] font-semibold text-sm">Elena V.</h4>
+                  <p class="text-[10px] tracking-wider text-[#6B5D55] uppercase font-semibold">Homeowner & Mother, Green Valley</p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Slider controllers arrows -->
+          <button id="prev-testimonial" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-[#B18763]/25 bg-white flex items-center justify-center text-[#B18763] hover:bg-[#B18763] hover:text-white transition-colors cursor-pointer shadow-md" aria-label="Previous slip">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          
+          <button id="next-testimonial" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-[#B18763]/25 bg-white flex items-center justify-center text-[#B18763] hover:bg-[#B18763] hover:text-white transition-colors cursor-pointer shadow-md" aria-label="Next slip">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+
+        </div>
+
+        <!-- Dynamic pagination dots indicators -->
+        <div id="testimonial-bullets" class="flex gap-2.5 items-center justify-center mt-8"></div>
+
+      </div>
+    </section>
+
+    <!-- 8. FINAL PREMIUM CALL TO ACTION SECTION -->
+    <section id="cta" class="cta-section py-24 md:py-28 relative z-30 overflow-hidden">
+      <div class="cta-glow-ring" aria-hidden="true"></div>
+      <div class="cta-glow-ring cta-glow-ring--delay" aria-hidden="true"></div>
+      
+      <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal-on-scroll">
+        <div class="cta-urgency-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#B18763]/25 bg-white/50 backdrop-blur-sm mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#B18763] animate-pulse"></span>
+          <span class="text-[10px] font-bold tracking-[0.2em] text-[#B18763] uppercase">Limited weekly openings · Book within 48 hrs</span>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-[3.25rem] font-light text-[#2E2722] tracking-tight leading-tight mb-6">
+          Your Home Deserves to <span class="italic text-[#B18763]">Bloom</span> This Week
+        </h2>
+        <p class="text-sm md:text-base text-[#6B5D55] leading-relaxed max-w-xl mx-auto mb-10 font-light">
+          Join 1,200+ UK homeowners who trust Blush &amp; Bloom for white-glove care. Get your live estimate in under 60 seconds — then reserve your preferred time slot.
+        </p>
+
+        <div class="flex flex-col gap-3 justify-center items-stretch max-w-md mx-auto sm:max-w-lg">
+          <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+            <a href="#calculator" class="btn-glow btn-shimmer interactive-sparkle w-full sm:w-auto px-10 py-4 min-h-[52px] flex items-center justify-center bg-[#B18763] hover:bg-[#2E2722] text-white uppercase text-xs tracking-[0.2em] font-bold rounded-full transition-all shadow-xl shadow-[#B18763]/30">
+              Get Instant Estimate
+            </a>
+            <button class="trigger-booking btn-shimmer interactive-sparkle w-full sm:w-auto px-10 py-4 min-h-[52px] border border-[#B18763]/40 hover:border-[#B18763] text-[#2E2722] hover:bg-white/60 bg-white/40 backdrop-blur-sm text-xs uppercase tracking-[0.2em] font-semibold rounded-full transition-all text-center">
+              Book Online
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <a href="tel:+447577475941" class="min-h-[48px] flex items-center justify-center gap-2 rounded-full border border-[#B18763]/30 bg-white/60 text-[#2E2722] text-[11px] font-semibold uppercase tracking-wider hover:bg-[#E5CFC2]/40 transition-all">
+              <i data-lucide="phone" class="w-4 h-4 text-[#B18763]"></i> Call
+            </a>
+            <a href="https://wa.me/447577475941?text=Hi%20Blush%20%26%20Bloom%2C%20I%27d%20like%20to%20book%20a%20clean." target="_blank" rel="noopener noreferrer" class="min-h-[48px] flex items-center justify-center gap-2 rounded-full bg-[#25D366] text-white text-[11px] font-semibold uppercase tracking-wider hover:bg-[#1fb855] transition-all">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+        <p class="text-[11px] text-[#6B5D55]/80 mt-6 font-light">No commitment until you approve your personalized service plan.</p>
+      </div>
+    </section>
+
+    <!-- 9. FOOTER SECTION -->
+    <footer class="bg-[#2E2722] text-[#FCFAF8] pt-20 pb-12 relative z-30">
+      <div class="site-container max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 border-b border-white/5 pb-16">
+        
+        <!-- Column 1: Brand Info (4 cols) -->
+        <div class="md:col-span-4 flex flex-col gap-6">
+          <a href="#home" class="flex items-center gap-3">
+            <div class="brand-logo-wrap w-10 h-10 rounded-full bg-[#E5CFC2] flex items-center justify-center border border-white/10 shadow-inner p-1.5" aria-hidden="true">
+              <svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" focusable="false"><circle cx="40" cy="40" r="38" fill="#F6EEE9" stroke="#B18763" stroke-width="1.25"/><g fill="#B18763" transform="translate(40 38)"><ellipse cx="0" cy="-14" rx="7" ry="14"/><ellipse cx="0" cy="-14" rx="7" ry="14" transform="rotate(72)"/><ellipse cx="0" cy="-14" rx="7" ry="14" transform="rotate(144)"/><ellipse cx="0" cy="-14" rx="7" ry="14" transform="rotate(216)"/><ellipse cx="0" cy="-14" rx="7" ry="14" transform="rotate(288)"/></g><circle cx="40" cy="38" r="5.5" fill="#FCFAF8" stroke="#B18763" stroke-width="0.75"/><text x="40" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="600" fill="#B18763">B&amp;B</text></svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-serif text-lg tracking-wide font-semibold text-[#E5CFC2] uppercase leading-none">Blush & Bloom</span>
+              <span class="text-[9px] tracking-[0.25em] text-[#B18763] uppercase font-light mt-0.5">Cleaning Co.</span>
+            </div>
+          </a>
+          <p class="text-xs text-[#E5CFC2]/70 leading-relaxed font-light">
+            Bringing elite white-glove house maintenance, botanical wellness therapies, and pristine sanctuary aesthetics into affluent households.
+          </p>
+          
+          <!-- Social Badges -->
+          <div class="flex items-center gap-4 text-[#E5CFC2]/50">
+            <a href="#" class="hover:text-white transition-colors" aria-label="Instagram page"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+            <a href="#" class="hover:text-white transition-colors" aria-label="Pinterest portfolio"><i data-lucide="bookmark" class="w-5 h-5"></i></a>
+            <a href="#" class="hover:text-white transition-colors" aria-label="Facebook page"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links (2.5 cols) -->
+        <div class="md:col-span-2 flex flex-col gap-5">
+          <h4 class="font-serif text-sm font-semibold tracking-wider text-[#E5CFC2]">Our Menu</h4>
+          <ul class="flex flex-col gap-3 text-xs text-[#E5CFC2]/70 font-light">
+            <li><a href="#calculator" class="hover:text-[#E5CFC2] transition-colors">Instant Price Estimate</a></li>
+            <li><a href="#services" class="hover:text-[#E5CFC2] transition-colors">Regular House Cleans</a></li>
+            <li><a href="#services" class="hover:text-[#E5CFC2] transition-colors">Deep Cleans</a></li>
+            <li><a href="#services" class="hover:text-[#E5CFC2] transition-colors">End of Tenancy Cleans</a></li>
+            <li><a href="#services" class="hover:text-[#E5CFC2] transition-colors">Airbnb &amp; Holiday Let Cleaning</a></li>
+            <li><a href="#services" class="hover:text-[#E5CFC2] transition-colors">Office Cleans</a></li>
+            <li><a href="#services" class="hover:text-[#E5CFC2] transition-colors">Kitchen &amp; Bathroom Cleans</a></li>
+            <li><a href="#services" class="hover:text-[#E5CFC2] transition-colors">General Tidying &amp; Freshen Ups</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact & Concierge (3 cols) -->
+        <div class="md:col-span-4 flex flex-col gap-5">
+          <h4 class="font-serif text-sm font-semibold tracking-wider text-[#E5CFC2]">Operational Info</h4>
+          <ul class="flex flex-col gap-3.5 text-xs text-[#E5CFC2]/70 font-light">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#B18763] shrink-0"></i>
+              <span>Serving London, Kensington, Chelsea, Richmond, and the Home Counties.</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-[#B18763] shrink-0"></i>
+              <a href="mailto:concierge@blushbloomcleaning.com" class="hover:text-white transition-colors">concierge@blushbloom.com</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-[#B18763] shrink-0"></i>
+              <a href="tel:+447577475941" class="hover:text-white transition-colors">+44 7577 475941</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="message-circle" class="w-4 h-4 text-[#B18763] shrink-0"></i>
+              <a href="https://wa.me/447577475941" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Business Hours (2 cols) -->
+        <div class="md:col-span-2 flex flex-col gap-5">
+          <h4 class="font-serif text-sm font-semibold tracking-wider text-[#E5CFC2]">Boutique Hours</h4>
+          <ul class="flex flex-col gap-3 text-xs text-[#E5CFC2]/70 font-light">
+            <li class="flex justify-between"><span>Mon - Fri</span> <span class="text-white">8am - 6pm</span></li>
+            <li class="flex justify-between"><span>Saturday</span> <span class="text-white">9am - 4pm</span></li>
+            <li class="flex justify-between"><span>Sunday</span> <span class="text-amber-350">Closed</span></li>
+            <li class="border-t border-white/5 pt-3 text-[10px] text-zinc-400 font-light">
+              Emergency holiday cleaning requests bookable via concierge line.
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Legal footer -->
+      <div class="site-container max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-[#E5CFC2]/40 font-light">
+        <span>&copy; 2026 Blush & Bloom Cleaning Co. All premium rights reserved.</span>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Sanctuary Services</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 10. PREMIUM BOOKING STEP-WIZARD MODAL (Controlled by jQuery) -->
+    <div id="booking-modal" class="modal-overlay">
+      <div class="modal-content w-full max-w-xl mx-4 bg-[#FCFAF8] rounded-[28px] overflow-hidden border border-[#B18763]/20 shadow-[0_45px_100px_rgba(74,62,54,0.35)] relative">
+        
+        <!-- Header ribbon banner -->
+        <div class="bg-[#E5CFC2]/30 px-8 py-5 flex items-center justify-between border-b border-[#B18763]/10">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span class="font-serif text-lg text-[#2E2722] font-semibold">Reserve Your Sanctuary Blueprint</span>
+          </div>
+          <button class="close-modal bg-white hover:bg-stone-100 p-1.5 rounded-full border border-stone-200 transition-colors text-[#2E2722] cursor-pointer" aria-label="Close modal">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Stepper Node track bar -->
+        <div id="wizard-stepper-head" class="px-8 pt-6 pb-2 border-b border-stone-100 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="step-node active w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs" data-step-node="1">1</span>
+            <span class="text-xs font-semibold uppercase text-stone-500">Choose Service</span>
+          </div>
+          <div class="w-10 h-[1.5px] bg-stone-200"></div>
+          <div class="flex items-center gap-3">
+            <span class="step-node w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs" data-step-node="2">2</span>
+            <span class="text-xs font-semibold uppercase text-stone-500">Configure Dimensions</span>
+          </div>
+          <div class="w-10 h-[1.5px] bg-stone-200"></div>
+          <div class="flex items-center gap-3">
+            <span class="step-node w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs" data-step-node="3">3</span>
+            <span class="text-xs font-semibold uppercase text-stone-500">Secure Details</span>
+          </div>
+        </div>
+
+        <!-- Wizard Core Form -->
+        <form id="quote-wizard-form" class="px-8 py-6">
+          
+          <!-- STEP 1: Select Service Style -->
+          <div id="wizard-step-1" class="wizard-step flex flex-col gap-4">
+            <p class="text-xs text-[#6B5D55] leading-relaxed">
+              Identify the service scope matching your home's current needs to coordinate our custom artisans.
+            </p>
+            
+            <div class="wizard-services-grid grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2 max-h-[min(50vh,420px)] overflow-y-auto pr-1">
+              <div class="service-select-card border border-amber-100/40 bg-white/70 rounded-2xl p-4 cursor-pointer hover:border-stone-300 transition-all flex flex-col gap-2" data-service-val="regular-house">
+                <div class="w-8 h-8 rounded-lg bg-[#F6EEE9] flex items-center justify-center text-[#B18763] border border-[#B18763]/10"><i data-lucide="calendar-heart" class="w-4 h-4"></i></div>
+                <h4 class="font-serif text-sm font-semibold text-[#2E2722]">🫧 Regular House Cleans</h4>
+                <p class="text-[10px] text-[#6B5D55] font-light">Ongoing home maintenance.</p>
+              </div>
+              <div class="service-select-card border border-amber-100/40 bg-white/70 rounded-2xl p-4 cursor-pointer hover:border-stone-300 transition-all flex flex-col gap-2" data-service-val="deep-clean">
+                <div class="w-8 h-8 rounded-lg bg-[#F6EEE9] flex items-center justify-center text-[#B18763] border border-[#B18763]/10"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
+                <h4 class="font-serif text-sm font-semibold text-[#2E2722]">🫧 Deep Cleans</h4>
+                <p class="text-[10px] text-[#6B5D55] font-light">Full top-to-bottom restoration.</p>
+              </div>
+              <div class="service-select-card border border-amber-100/40 bg-white/70 rounded-2xl p-4 cursor-pointer hover:border-stone-300 transition-all flex flex-col gap-2" data-service-val="end-of-tenancy">
+                <div class="w-8 h-8 rounded-lg bg-[#F6EEE9] flex items-center justify-center text-[#B18763] border border-[#B18763]/10"><i data-lucide="key" class="w-4 h-4"></i></div>
+                <h4 class="font-serif text-sm font-semibold text-[#2E2722]">🫧 End of Tenancy Cleans</h4>
+                <p class="text-[10px] text-[#6B5D55] font-light">Check-out ready for landlords.</p>
+              </div>
+              <div class="service-select-card border border-amber-100/40 bg-white/70 rounded-2xl p-4 cursor-pointer hover:border-stone-300 transition-all flex flex-col gap-2" data-service-val="airbnb-holiday">
+                <div class="w-8 h-8 rounded-lg bg-[#F6EEE9] flex items-center justify-center text-[#B18763] border border-[#B18763]/10"><i data-lucide="bed-double" class="w-4 h-4"></i></div>
+                <h4 class="font-serif text-sm font-semibold text-[#2E2722]">🫧 Airbnb &amp; Holiday Let</h4>
+                <p class="text-[10px] text-[#6B5D55] font-light">Guest changeover cleans.</p>
+              </div>
+              <div class="service-select-card border border-amber-100/40 bg-white/70 rounded-2xl p-4 cursor-pointer hover:border-stone-300 transition-all flex flex-col gap-2" data-service-val="office-clean">
+                <div class="w-8 h-8 rounded-lg bg-[#F6EEE9] flex items-center justify-center text-[#B18763] border border-[#B18763]/10"><i data-lucide="building-2" class="w-4 h-4"></i></div>
+                <h4 class="font-serif text-sm font-semibold text-[#2E2722]">🫧 Office Cleans</h4>
+                <p class="text-[10px] text-[#6B5D55] font-light">Professional workspace care.</p>
+              </div>
+              <div class="service-select-card border border-amber-100/40 bg-white/70 rounded-2xl p-4 cursor-pointer hover:border-stone-300 transition-all flex flex-col gap-2" data-service-val="kitchen-bathroom">
+                <div class="w-8 h-8 rounded-lg bg-[#F6EEE9] flex items-center justify-center text-[#B18763] border border-[#B18763]/10"><i data-lucide="bath" class="w-4 h-4"></i></div>
+                <h4 class="font-serif text-sm font-semibold text-[#2E2722]">🫧 Kitchen &amp; Bathroom</h4>
+                <p class="text-[10px] text-[#6B5D55] font-light">Focused room refresh.</p>
+              </div>
+              <div class="service-select-card border border-amber-100/40 bg-white/70 rounded-2xl p-4 cursor-pointer hover:border-stone-300 transition-all flex flex-col gap-2 sm:col-span-2" data-service-val="general-tidying">
+                <div class="w-8 h-8 rounded-lg bg-[#F6EEE9] flex items-center justify-center text-[#B18763] border border-[#B18763]/10"><i data-lucide="wind" class="w-4 h-4"></i></div>
+                <h4 class="font-serif text-sm font-semibold text-[#2E2722]">🫧 General Tidying &amp; Freshen Ups</h4>
+                <p class="text-[10px] text-[#6B5D55] font-light">Light reset when you need a quick uplift.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: Dimensions & Schedule details -->
+          <div id="wizard-step-2" class="wizard-step hidden flex flex-col gap-4">
+            <p class="text-xs text-[#6B5D55] leading-relaxed">
+              Describe your living dimensions and specify an open window to compute a luxury index rate.
+            </p>
+
+            <div class="flex flex-col gap-3 mt-2">
+              <label for="client-sqft" class="text-xs font-semibold text-[#2E2722] uppercase tracking-wider">Estimated Living Space (sq ft)</label>
+              <input type="number" id="client-sqft" class="px-4 py-3 bg-white border border-[#B18763]/25 rounded-xl text-sm focus:outline-none focus:border-[#B18763]" placeholder="e.g. 2400" min="400" max="15000">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mt-2">
+              <div class="flex flex-col gap-1.5">
+                <label for="client-rooms" class="text-xs font-semibold text-[#2E2722] uppercase tracking-wider">Bedrooms</label>
+                <select id="client-rooms" class="px-4 py-3 bg-white border border-[#B18763]/25 rounded-xl text-sm focus:outline-none">
+                  <option value="1">1 Bed</option>
+                  <option value="2">2 Beds</option>
+                  <option value="3" selected>3 Beds</option>
+                  <option value="4">4 Beds</option>
+                  <option value="5">5+ Beds</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="client-frequency" class="text-xs font-semibold text-[#2E2722] uppercase tracking-wider">Aroma Option</label>
+                <select id="client-frequency" class="px-4 py-3 bg-white border border-[#B18763]/25 rounded-xl text-sm focus:outline-none">
+                  <option value="lavender">Calm Lavender Bloom</option>
+                  <option value="lemongrass">Invigorating Lemongrass</option>
+                  <option value="eucalyptus" selected>Eucalyptus Botanical Restoration</option>
+                  <option value="none">Scent-Free Hypoallergenic</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: Contact & Secure Submit -->
+          <div id="wizard-step-3" class="wizard-step hidden flex flex-col gap-4">
+            <p class="text-xs text-[#6B5D55] leading-relaxed">
+              Conclude your details. Our regional reservation coordinator will call you to finalize dispatch specifications.
+            </p>
+
+            <div class="flex flex-col gap-3.5 mt-2">
+              <div class="flex flex-col gap-1.5">
+                <label for="client-name" class="text-xs font-semibold text-[#2E2722] uppercase tracking-wider">Your Full Name</label>
+                <input type="text" id="client-name" class="px-4 py-3 bg-white border border-[#B18763]/25 rounded-xl text-sm focus:outline-none focus:border-[#B18763]" placeholder="e.g. Catherine Vanderbilt" required>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="client-email" class="text-xs font-semibold text-[#2E2722] uppercase tracking-wider">Email Coordinates</label>
+                  <input type="email" id="client-email" class="px-4 py-3 bg-white border border-[#B18763]/25 rounded-xl text-sm focus:outline-none focus:border-[#B18763]" placeholder="e.g. catherine@domain.com" required>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="client-phone" class="text-xs font-semibold text-[#2E2722] uppercase tracking-wider">Direct Phone</label>
+                  <input type="tel" id="client-phone" class="px-4 py-3 bg-white border border-[#B18763]/25 rounded-xl text-sm focus:outline-none" placeholder="e.g. 07577 475941" required>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUCCESS SECTION BANNER -->
+          <div id="wizard-success" class="hidden py-8 flex flex-col items-center text-center gap-6">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 border-2 border-emerald-500/25 flex items-center justify-center text-emerald-600 shadow-lg shadow-emerald-100">
+              <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            
+            <div>
+              <span class="text-[10px] font-bold tracking-[0.25em] text-[#B18763] uppercase">Blueprint Initialized</span>
+              <h3 class="font-serif text-3xl font-light text-[#2E2722] mt-1 mb-2">Sanctuary Booked!</h3>
+              <p class="text-xs text-[#6B5D55] max-w-sm mx-auto leading-relaxed">
+                Thank you <strong id="summary-client-name">Catherine</strong>. We have calculated a blueprint pricing code for your <span id="summary-service-name" class="font-bold">DEEP CLEANING</span> plan:
+              </p>
+            </div>
+
+            <!-- Calculated Quote Area -->
+            <div class="px-8 py-5 rounded-2xl bg-[#E5CFC2]/20 border border-[#B18763]/25 flex flex-col gap-1 w-full max-w-[325px]">
+              <span class="text-[10px] uppercase font-bold text-[#B18763] tracking-widest">Calculated Estimate Code</span>
+              <span id="estimated-quote-price" class="font-serif text-3xl text-[#2E2722] font-semibold tracking-tight">£320 – £395</span>
+              <span class="text-[9px] text-stone-500 font-light mt-1">Estimates valid across Greater London &amp; Home Counties.</span>
+            </div>
+
+            <p class="text-[11px] text-[#6B5D55] font-light max-w-xs leading-relaxed">
+              Our concierge team will call you within 20 minutes to confirm access and scheduling details.
+            </p>
+
+            <button type="button" class="close-modal-inside w-full py-4 text-xs font-bold uppercase tracking-[0.15em] hover:bg-[#2E2722] bg-[#B18763] text-white rounded-full mt-2 transition-colors duration-200">
+              Beautiful, Thank You
+            </button>
+          </div>
+
+          <!-- Wizard Action Bar Footer -->
+          <div id="wizard-actions-bar" class="mt-8 pt-5 border-t border-stone-100 flex items-center justify-between">
+            <button type="button" class="wizard-prev opacity-0 pointer-events-none px-6 py-2.5 text-xs font-semibold text-stone-500 hover:text-stone-900 border border-transparent rounded-full transition-colors cursor-pointer">
+              Previous Step
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" class="wizard-next btn-shimmer interactive-sparkle px-8 py-3.5 bg-[#B18763] text-white uppercase text-xs tracking-[0.2em] font-bold rounded-full cursor-pointer shadow-md">
+                Continue Setup
+              </button>
+              <button type="submit" class="wizard-submit hidden btn-shimmer interactive-sparkle px-8 py-3.5 bg-emerald-600 text-white uppercase text-xs tracking-[0.2em] font-bold rounded-full cursor-pointer shadow-md shadow-emerald-500/10">
+                Seal Specifications
+              </button>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+    <!-- 11. AUDIO AND UTILITY LIBRARIES VIA PUBLIC CDN -->
+    <!-- jQuery Core -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    
+    <!-- Lucide Vector Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Sticky WhatsApp (mobile only) -->
+    <a href="https://wa.me/447577475941?text=Hi%20Blush%20%26%20Bloom%2C%20I%27d%20like%20to%20book%20a%20clean." class="whatsapp-fab md:hidden" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg class="whatsapp-fab-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span class="whatsapp-fab-pulse" aria-hidden="true"></span>
+    </a>
+
+    <!-- Custom Core Scripts (Includes Sliders, Sparklers, Animating Stats) -->
+    <script src="/script.js" defer></script>
+  </body>
+</html>

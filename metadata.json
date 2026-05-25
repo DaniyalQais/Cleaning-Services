@@ -1,0 +1,6 @@
+{
+  "name": "Blush And Bloom Cleaning",
+  "description": "A luxury boutique cleaning services landing page demo for Blush And Bloom Cleaning, featuring elegant wellness aesthetics, bento service grid, interactive before/after gallery, active statistics counters, and premium booking interactions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
